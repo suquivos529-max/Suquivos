@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUQUIVOS</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #eee6dc;
+}
+
+header {
+    background: orange;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background: #333;
+    display: flex;
+    justify-content: space-around;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: white;
+    padding: 15px;
+    font-size: 16px;
+}
+
+section {
+    display: none;
+    padding: 20px;
+    text-align: center;
+}
+
+.active {
+    display: block;
+}
+
+.card {
+    background: #fff;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 15px;
+}
+
+button.add {
+    background: orange;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍹 SUQUIVOS</h1>
+    <p>Sucos naturais e deliciosos</p>
+</header>
+
+<nav>
+    <button onclick="mostrar('inicio')">Início</button>
+    <button onclick="mostrar('cardapio')">Cardápio</button>
+    <button onclick="mostrar('finalizar')">Finalizar</button>
+</nav>
+
+<!-- INICIO -->
+<section id="inicio" class="active">
+    <h1>Bem-vindo à SUQUIVOS</h1>
+    <p>Somos especialistas em sucos naturais    🍇🍊🥭🍉</p>
+</section>
+
+<!-- CARDAPIO -->
+<section id="cardapio">
+    <h1>Cardápio</h1>
+
+    <div class="card">
+        <h2>Uva 🍇</h2>
+        <p>R$ 7</p>
+        <button class="add" onclick="add('Uva',7)">Adicionar</button>
+    </div>
+
+    <div class="card">
+        <h2>Laranja 🍊</h2>
+        <p>R$ 6</p>
+        <button class="add" onclick="add('Laranja',6)">Adicionar</button>
+    </div>
+
+    <div class="card">
+        <h2>Manga 🥭</h2>
+        <p>R$ 8</p>
+        <button class="add" onclick="add('Manga',8)">Adicionar</button>
+    </div>
+
+    <div class="card">
+        <h2>Melancia 🍉</h2>
+        <p>R$ 5</p>
+        <button class="add" onclick="add('Melancia',5)">Adicionar</button>
+    </div>
+
+</section>
+
+<!-- FINALIZAR -->
+<section id="finalizar">
+    <h1>Finalizar Pedido</h1>
+    <p id="lista"></p>
+    <h2 id="total">Total: R$ 0</h2>
+
+    <button class="add" onclick="whatsapp()">Finalizar no WhatsApp</button>
+</section>
+
+<footer>
+    © 2026 SUQUIVOS
+</footer>
+
+<script>
+let carrinho = [];
+let total = 0;
+
+function mostrar(secao){
+    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+    document.getElementById(secao).classList.add("active");
+}
+
+function add(nome, preco){
+    carrinho.push(nome + " - R$" + preco);
+    total += preco;
+    atualizar();
+}
+
+function atualizar(){
+    document.getElementById("lista").innerHTML = carrinho.join("<br>");
+    document.getElementById("total").innerText = "Total: R$ " + total;
+}
+
+function whatsapp(){
+    let mensagem = "Pedido:%0A" + carrinho.join("%0A") + "%0ATotal: R$ " + total;
+    window.open("https://wa.me/5584999999999?text=" + mensagem);
+}
+</script
+
+</body>
+</html>
